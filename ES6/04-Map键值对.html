@@ -1,0 +1,11 @@
+<script>
+    let map = new Map()
+    let d = { e:5 }
+    map.set('a',1)
+    map.set({b:2},{c:3})
+    map.set(d,4)
+
+    for( let [key,value] of map){
+         console.log(key,'=>',value)
+    }
+</script>

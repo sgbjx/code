@@ -1,0 +1,26 @@
+<script>
+    // 5345356@qq.com 
+    // fdsffdsfs_tgfg @163.com
+    // gsfgdS44g @163.cn
+    // 13566563565@163.com
+    // gabcdf545gfg @yoo.com.cn
+    let elimt1 = '5345356@qq.com'
+    let elimt2 = 'fdsffdsfs_tgfg@163.com'
+    let elimt3 = 'gsfgdS44g@163.cn'
+    let elimt4 = '13566563565@163.com'
+    let elimt5 = 'gabcdf545gfg@yoo.com.cn'
+
+    let reg = /\w{6,18}@[0-9a-z]{2,3}\.com(\.cn)?|\.cn$/i
+   console.log( reg.test(elimt1)) 
+   console.log( reg.test(elimt2)) 
+   console.log( reg.test(elimt3)) 
+   console.log( reg.test(elimt4)) 
+   console.log( reg.test(elimt5)) 
+
+// var info = 'wc会不会，fuck,不玩滚蛋，sb,回家睡觉去tmd吧cnm,dnmd,wc！'
+// // var reg = /fuck|sb|tmd|cnm|wc/gi
+// let reg = /fuck|cnm|sb|t?md|wc|dnmd/gi
+// // 用正则进行替换
+// var result = info.replace(reg, '***')
+// console.log(result)
+</script>

@@ -1,0 +1,37 @@
+<script>
+    class Animal {
+        name = ''
+        age = 0
+        constructor(name, age) {
+            this.name = name
+            this.age = age
+        }
+
+        getName() {
+            console.log(this.name)
+        }
+
+        setName(newName) {
+            this.name = newName
+        }
+
+        drink() {
+            console.log(this.age + '岁的' + this.name + '在喝水')
+        }
+    }
+
+    class Dog extends Animal {
+        constructor(name, age) {
+            super(name, age)
+        }
+
+        eat() {
+            console.log(this.name + '在吃骨头')
+        }
+    }
+
+    let dog = new Dog('旺财', 5)
+    dog.drink()
+    dog.eat()
+
+</script>

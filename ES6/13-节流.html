@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 100px;
+            border: 2px solid skyblue;
+            overflow: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        盒子<br /><br /><br /><br /><br /><br />
+        盒子<br />
+        盒子<br />
+        盒子<br />
+        盒子<br />
+    </div>
+    <script>
+        let boxEle = document.getElementById('box')
+        boxEle.addEventListener('scroll', throttle( function (){
+             console.log(this )
+             console.log(event)
+        },2000 ))
+
+        function throttle( fn , wait = 500 ){
+            let listTimer = 0
+            return function(){
+                let nowTimer = Date.now()
+                if( nowTimer - listTimer > wait ){
+                    fn.apply( this , arguments )
+                    listTimer = nowTimer
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

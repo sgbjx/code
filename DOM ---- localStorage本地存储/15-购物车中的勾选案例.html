@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        list-style-type: none;
+      }
+
+      .box {
+        width: 200px;
+        margin: 50px auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <div><input id="all" type="checkbox" />全选</div>
+      <ul>
+        <li><input type="checkbox" class="item" /></li>
+        <li><input type="checkbox" class="item" /></li>
+        <li><input type="checkbox" class="item" /></li>
+        <li><input type="checkbox" class="item" /></li>
+        <li><input type="checkbox" class="item" /></li>
+        <li><input type="checkbox" class="item" /></li>
+      </ul>
+    </div>
+    <script>
+      let checkBoxAllEle = document.getElementById('all')
+      let checkBoxItems = document.querySelectorAll('.box ul li .item')
+
+      // 给全选复选框绑定click/change事件
+      checkBoxAllEle.addEventListener('click', function () {
+        // 全选自身状态
+        let checked = this.checked
+
+        // 循环所有的子复选框，将状态和上面状态设置一致
+        checkBoxItems.forEach(function (checkboxItem) {
+          checkboxItem.checked = checked
+        })
+      })
+
+      // 循环checkBoxItems集合，给每一个复选框绑定单击事件
+      checkBoxItems.forEach(function (checkboxItem) {
+        checkboxItem.addEventListener('click', function () {
+          // 获取自身的勾选状态
+          console.log(this.checked)
+          // todo1: 当所有的子项的复选框都勾选了，则全选的复选框也要勾选
+          // todo2: 当子项只要有一项未勾选，则全选的复选框也要未勾选
+
+          // let num = 0
+          // for(let i = 0 ; i < checkBoxItems.length; i++){
+          //     if(checkBoxItems[i].checked){
+          //         num++
+          //     }
+          // }
+          // if(num === checkBoxItems.length){
+          //       checkBoxAllEle.checked = true
+          // }else{
+          //      checkBoxAllEle.checked = false
+          // }
+
+          let flag = true
+           for(let i = 0 ; i < checkBoxItems.length; i++){
+              if(!checkBoxItems[i].checked){
+                  flag = false
+                  break
+              }
+          }
+        
+              checkBoxAllEle.checked = flag
+     
+         
+
+ 
+
+        })
+      })
+    </script>
+  </body>
+</html>

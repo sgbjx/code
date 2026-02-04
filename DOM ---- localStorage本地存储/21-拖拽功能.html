@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 200px;
+            background-color: pink;
+            position: absolute;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+    <div id='box'></div>
+
+    <script>
+        let boxEle = document.getElementById('box')
+        boxEle.addEventListener('mousedown', (event) => {
+            let downTop = event.clientY - boxEle.getBoundingClientRect().top
+            let downLeft = event.clientX - boxEle.getBoundingClientRect().left
+            let move = (event) => {
+                boxEle.style.top = event.clientY - downTop + 'px'
+                boxEle.style.left = event.clientX - downLeft + 'px'
+            }
+            document.addEventListener('mousemove', move)
+            boxEle.addEventListener('mouseup', () => {
+                document.removeEventListener('mousemove', move)
+            })
+        })
+    </script>
+</body>
+
+</html>

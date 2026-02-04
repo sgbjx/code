@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <select id="selt"> 
+        <option value="">请选择</option>
+        <option value="1">江西省</option>
+        <option value="2">广东省</option>
+        <option value="3">福建省</option>
+        <option value="4">安徽省</option>
+    </select>
+    <input id="ipt" type="text">
+
+    <script>
+        let seltEle = document.getElementById('selt')
+        let iptEle = document.getElementById('ipt')
+        iptEle.addEventListener('input',function(){
+             console.log('input:',this.value)
+        } )
+        iptEle.addEventListener('change',function(){
+             console.log('change:',this.value)
+        } )
+    </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        height: 2000px;
+      }
+      .back-top {
+        position: fixed;
+        width: 30px;
+        height: 30px;
+        right: 0;
+        bottom: 100px;
+        background-color: skyblue;
+      }
+
+      .hide {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <h1>11111111111111</h1>
+    <div class="back-top hide" id="backTop"></div>
+    <script>
+      const backTopEle = document.getElementById('backTop')
+
+      // 监听文档的滚动事件
+      document.addEventListener('scroll', function () {
+        let pageScrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop
+        if (pageScrollTop >= 300) {
+          // 让顶部按钮出现,删除hide的类名
+          backTopEle.classList.remove('hide')
+        } else {
+          backTopEle.classList.add('hide')
+        }
+      })
+
+      // 回到顶部
+      backTopEle.addEventListener('click', function () {
+        // document.documentElement.scrollTop = document.body.scrollTop = 0
+        window.scrollTo(0, 0)
+      })
+    </script>
+  </body>
+</html>

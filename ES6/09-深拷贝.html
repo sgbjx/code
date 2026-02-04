@@ -1,0 +1,26 @@
+<script>
+    function deepCope(deep,cache = new Map()) {
+        if(typeof deep !== "object"){
+            return deep
+        }
+
+        if(cache.has(deep)){
+            return cache.get(deep)
+        }
+
+        let data = Array.isArray(deep) ? [] : {}
+
+        cache.set(deep , data)
+
+        for(let item in deep){
+            data[item] = deepCope(deep[item], cache)
+        }
+
+        return data
+    }
+        let obj1 = { a:1 , b:2 }
+        obj1.a = obj1
+        let obj2 =deepCope(obj1)
+         console.log(obj1)
+         console.log(obj2)
+</script>

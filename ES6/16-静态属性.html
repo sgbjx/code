@@ -1,0 +1,18 @@
+<script>
+    class Person {
+        constructor(name , age){
+            this.name = name 
+            this.age = age
+        }
+
+        static isPerson(obj){
+             return obj instanceof Person
+        }
+        static a = 1
+    }
+
+    let p = new Person('张三', 28)
+    let p2 = new Object()
+     console.log(Person.isPerson(p)) 
+     console.log(Person.isPerson(p2)) 
+</script>

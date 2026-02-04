@@ -1,0 +1,16 @@
+<script>
+    function A(){
+  var a = 10;
+  function B(){
+    console.log(a++);
+  }
+  return B;
+}
+
+var result = A();
+result(); // 10
+result(); // 11
+result(); // 12
+
+
+</script>

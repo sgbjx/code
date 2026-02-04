@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+        }
+
+        .box {
+            width: 1198.4px;
+            height: 458.4px;
+            border: 1px solid black;
+            margin: 100px auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .flex-c {
+            display: flex;
+            align-items: center;
+        }
+
+        .flex-c-c {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .box .title {
+            height: 68px;
+            padding-left: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            color: skyblue;
+        }
+
+        .product-title {
+            height: 58px;
+        }
+
+        .product-title>div {
+            background-color: #f7f7f7;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 5px;
+            flex-grow: 2;
+            height: 58px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .product-title .check-all {
+            flex-grow: 1;
+        }
+
+        .product-list {
+            height: 276px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-title .product-name {
+            flex-grow: 4;
+        }
+
+        .item {
+            height: 138px;
+            font-size: 12px;
+        }
+
+        .item>div {
+            margin-right: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .button {
+            width: 126.29px;
+            height: 100%;
+        }
+
+        .product-detail {
+            width: 316.69px;
+        }
+
+        .num {
+            width: 172.34px;
+        }
+
+        .product-price {
+            width: 196.93px;
+        }
+
+        .product-total-price {
+            width: 196.93px;
+        }
+
+        .delet {
+            width: 172.34px;
+        }
+
+        input {
+            width: 20px;
+            text-align: center;
+        }
+
+        .footer {
+            height: 57px;
+            background-color: #f7f7f7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 20px;
+        }
+
+        .footer>div {
+            height: 100%;
+        }
+
+        .delet-product {
+            margin-right: 40px;
+        }
+
+        .settle-accounts {
+            width: 100px;
+            color: #fff;
+            font-size: 25px;
+            background-color: #ff7700;
+            height: 100%;
+
+        }
+
+        .product-total {
+            width: 60px;
+            color: red;
+            font-size: 20px;
+            margin: 0 10px;
+        }
+
+        .total-num {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="title flex-c">
+            购物清单
+        </div>
+        <div class="product-title flex-c-c">
+            <div class="check-all">
+                <input id="checkAll" type="checkbox">全选
+            </div>
+            <div class="product-name">商品</div>
+            <div class="product-num">数量</div>
+            <div class="price">单价(元)</div>
+            <div class="total-price">金额(元)</div>
+            <div class="operate">操作</div>
+        </div>
+
+        <div class="product-list ">
+            <div class="item flex-c-c">
+                <div class="button"><input class="checkbox" type="checkbox"></div>
+                <div class="product-detail flex-c-c">
+                    <img src="	https://www.jq22.com/demojq22ys/vuegwc202007152244/images/test1.jpg" alt="">
+                    <div>
+                        <h4>产品名称</h4>
+                        <p>品牌：skc 产地：韩国</p>
+                        <p>规格/纯度:99.7% 起定量：215千克</p>
+                        <p>配送仓储：上海仓海仓储</p>
+                    </div>
+                </div>
+                <div class="num">
+                    <button class="reduce">-</button>
+                    <input class="productNum" type="text" value="0">
+                    <button class="add">+</button>
+                </div>
+                <div class="product-price">￥800.00</div>
+                <div class="product-total-price totalPrice">0</div>
+                <div class="delet">删除</div>
+            </div>
+            <div class="item flex-c-c">
+                <div class="button"><input class="checkbox" type="checkbox"></div>
+                <div class="product-detail flex-c-c">
+                    <img src="	https://www.jq22.com/demojq22ys/vuegwc202007152244/images/test1.jpg" alt="">
+                    <div>
+                        <h4>产品名称</h4>
+                        <p>品牌：skc 产地：韩国</p>
+                        <p>规格/纯度:99.7% 起定量：215千克</p>
+                        <p>配送仓储：上海仓海仓储</p>
+                    </div>
+                </div>
+                <div class="num">
+                    <button class="reduce">-</button>
+                    <input class="productNum" type="text" value="0">
+                    <button class="add">+</button>
+                </div>
+                <div class="product-price">￥800.00</div>
+                <div class="product-total-price totalPrice">0</div>
+                <div class="delet">删除</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="flex-c-c ">
+                <div class="delet-product">删除所选商品</div>
+                <div>继续购物</div>
+            </div>
+
+            <div class="flex-c-c">
+                <div>
+                    <span id="productNum" class="total-num">0</span>
+                    件商品总计 (不含运费) :
+                </div>
+                <div class="flex-c-c">
+                    ￥<div id="productTotalPrice" class="product-total">0</div>
+                </div>
+                <div class="settle-accounts flex-c-c">
+                    去结算
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+
+
+        let checkAllEle = document.getElementById('checkAll')
+        let checkboxEle = document.getElementsByClassName('checkbox')
+
+        checkAllEle.addEventListener('click', function () {
+            for (let i = 0; i < checkboxEle.length; i++) {
+                checkboxEle[i].checked = this.checked
+                if (this.checked) {
+                    productTotalPrice()
+                } else {
+                    productTotalPriceEle.innerText = 0
+                }
+                productNum()
+            }
+        })
+
+
+
+        for (let i = 0; i < checkboxEle.length; i++) {
+            checkboxEle[i].addEventListener('click', function () {
+                checkAllEle.checked = istrue()
+                let num = productTotalPriceEle.innerText
+                if (this.checked) {
+                    productTotalPriceEle.innerText = Number(num) + Number(totalPriceEles[i].innerText)
+                } else {
+                    productTotalPriceEle.innerText = Number(num) - Number(totalPriceEles[i].innerText)
+                }
+                productNum()
+            })
+        }
+
+        function istrue() {
+            let flag = true
+            for (let i = 0; i < checkboxEle.length; i++) {
+                if (!checkboxEle[i].checked) {
+                    flag = false
+                }
+            }
+            return flag
+        }
+        // 获取单个商品总价值的集合
+        let totalPriceEles = document.getElementsByClassName('totalPrice')
+        // 获取单个商品数量的集合
+        let productNumEles = document.getElementsByClassName('productNum')
+        let reduceEles = document.getElementsByClassName('reduce')
+        let addEles = document.getElementsByClassName('add')
+        // 获取全部商品的总价格的节点
+        let productTotalPriceEle = document.getElementById('productTotalPrice')
+        let productNumEle = document.getElementById('productNum')
+
+        //给+号绑定单击事件
+        for (let i = 0; i < addEles.length; i++) {
+            addEles[i].addEventListener('click', function () {
+
+                let num = Number(productNumEles[i].value)
+                productNumEles[i].value = num + 1
+                totalPriceEles[i].innerText = productNumEles[i].value * 800
+                productTotalPrice()
+            })
+        }
+        //给-号绑定单击事件
+        for (let i = 0; i < reduceEles.length; i++) {
+            reduceEles[i].addEventListener('click', function () {
+                let num = Number(productNumEles[i].value)
+                if (num > 0) {
+                    productNumEles[i].value = num - 1
+                }
+                totalPriceEles[i].innerText = productNumEles[i].value * 800
+                productTotalPrice()
+            })
+        }
+
+        // 计算总价格
+        function productTotalPrice() {
+            let productTotalPrice = 0
+            for (let i = 0; i < totalPriceEles.length; i++) {
+                if (checkboxEle[i].checked)
+                    productTotalPrice += Number(totalPriceEles[i].innerText)
+            }
+            productTotalPriceEle.innerText = productTotalPrice
+        }
+
+        //判断选取了几件商品
+        function productNum() {
+            let productNum = 0
+            for (let i = 0; i < checkboxEle.length; i++) {
+                if (checkboxEle[i].checked) {
+                    productNum++
+                }
+
+            }
+            productNumEle.innerText = productNum
+        }
+
+        let productNum1 = 0
+
+        for (let i = 0; i < productNumEles.length; i++) {
+            productNumEles[i].addEventListener('focus', function () {
+                productNum1 = Number(productNumEles[i].value)
+            })
+        }
+
+        for (let i = 0; i < productNumEles.length; i++) {
+            productNumEles[i].addEventListener('input', function () {
+                let num = Number(productNumEles[i].value)
+                if (!(num && num > 0)) {
+                    num = productNum1
+                }
+                productNumEles[i].value = num
+                totalPriceEles[i].innerText = productNumEles[i].value * 800
+            })
+
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>

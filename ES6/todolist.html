@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简洁待办事项</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="//at.alicdn.com/t/c/font_5106341_oimb9y0tk9.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .todo-container {
+      width: 100%;
+      max-width: 600px;
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    /* 头部区域 */
+    .todo-header {
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: white;
+      padding: 30px 30px 25px;
+      text-align: center;
+    }
+
+    .todo-header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .todo-header h1 i {
+      font-size: 26px;
+    }
+
+    .todo-subtitle {
+      font-size: 15px;
+      opacity: 0.9;
+      font-weight: 400;
+    }
+
+    /* 任务统计 */
+    .todo-stats {
+      display: flex;
+      justify-content: space-between;
+      padding: 18px 30px;
+      background-color: #f8f9fa;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #2575fc;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    /* 添加任务区域 */
+    .add-task-container {
+      padding: 25px 30px 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .add-task-form {
+      display: flex;
+      gap: 12px;
+    }
+
+    .task-input {
+      flex: 1;
+      padding: 16px 20px;
+      border: 2px solid #eaeaea;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s;
+      outline: none;
+    }
+
+    .task-input:focus {
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+    }
+
+    .add-btn {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 0 28px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+    }
+
+    .add-btn:active {
+      transform: translateY(0);
+    }
+
+    /* 任务列表 */
+    .tasks-container {
+      padding: 0 30px 25px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .task-list {
+      list-style: none;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid #f5f5f5;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .task-item:last-child {
+      border-bottom: none;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .task-checkbox {
+      width: 22px;
+      height: 22px;
+      margin-right: 16px;
+      cursor: pointer;
+      accent-color: #6a11cb;
+    }
+
+    .task-content {
+      flex: 1;
+      font-size: 16px;
+      position: relative;
+    }
+
+    .task-text {
+      padding-right: 20px;
+      word-break: break-word;
+    }
+
+    .task-text.completed {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    .task-actions {
+      display: flex;
+      gap: 10px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .task-item:hover .task-actions {
+      opacity: 1;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .edit-btn {
+      color: #2575fc;
+      background-color: rgba(37, 117, 252, 0.1);
+    }
+
+    .edit-btn:hover {
+      background-color: rgba(37, 117, 252, 0.2);
+    }
+
+    .delete-btn {
+      color: #ff4757;
+      background-color: rgba(255, 71, 87, 0.1);
+    }
+
+    .delete-btn:hover {
+      background-color: rgba(255, 71, 87, 0.2);
+    }
+
+    /* 任务样式 */
+    .task-list-content {
+      width: 100%;
+      height: 60px;
+      display: flex;
+
+      align-items: center;
+    }
+
+    .task-content-input {
+      width: 400px;
+      height: 30px;
+      margin: 0 20px 0 20px;
+      border: none;
+      background-color: #fff;
+      padding-left: 10px;
+      font-size: 20px;
+      color: #333;
+    }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+    }
+
+    .iconfont {
+      font-size: 25px;
+      margin: 0 8px;
+      cursor: pointer;
+    }
+
+    .icon-shanchu {
+      color: #e94545;
+    }
+
+    .iconfont:hover {
+      font-size: 28px;
+    }
+
+    .icon-shuru {
+      color: #2575fc;
+    }
+
+    .hide {
+      display: none;
+    }
+
+    .task-list-content:hover .hide {
+      display: block;
+    }
+
+    .decoration {
+      text-decoration: line-through;
+      color: #999;
+    }
+
+    /* 编辑模式 */
+    .edit-input {
+      width: 100%;
+      padding: 10px 15px;
+      border: 2px solid #2575fc;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 50px 20px;
+      color: #999;
+    }
+
+    .empty-state i {
+      font-size: 60px;
+      margin-bottom: 20px;
+      color: #ddd;
+    }
+
+    .empty-state h3 {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #777;
+    }
+
+    .empty-state p {
+      font-size: 15px;
+    }
+
+    /* 底部区域 */
+    .todo-footer {
+      padding: 20px 30px;
+      background-color: #f8f9fa;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+      border-top: 1px solid #eaeaea;
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 640px) {
+      .todo-container {
+        border-radius: 12px;
+      }
+
+      .todo-header {
+        padding: 25px 20px 20px;
+      }
+
+      .todo-header h1 {
+        font-size: 24px;
+      }
+
+      .todo-stats,
+      .add-task-container,
+      .tasks-container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .add-task-form {
+        flex-direction: column;
+      }
+
+      .add-btn {
+        padding: 16px 20px;
+        justify-content: center;
+      }
+
+      .task-actions {
+        opacity: 1;
+        /* 在移动端始终显示操作按钮 */
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="todo-container">
+    <!-- 头部 -->
+    <div class="todo-header">
+      <h1><i class="fas fa-tasks"></i> 简洁待办事项</h1>
+      <p class="todo-subtitle">高效管理您的每日任务</p>
+    </div>
+
+    <!-- 任务统计 -->
+    <div class="todo-stats">
+      <div class="stat-item">
+        <span class="stat-value" id="total-tasks">0</span>
+        <span class="stat-label">总任务</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="pending-tasks">0</span>
+        <span class="stat-label">待完成</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="completed-tasks">0</span>
+        <span class="stat-label">已完成</span>
+      </div>
+    </div>
+
+    <!-- 添加任务 -->
+    <div class="add-task-container">
+      <div class="add-task-form" id="add-task-form">
+        <input type="text" class="task-input" id="task-input" placeholder="输入新任务，按Enter添加" autocomplete="off"
+          required />
+        <button type="submit" id="addBtn" class="add-btn">
+          <i class="fas fa-plus"></i> 添加
+        </button>
+      </div>
+    </div>
+
+    <!-- 任务列表 -->
+    <div class="tasks-container">
+      <ul class="task-list" id="task-list">
+
+      </ul>
+    </div>
+
+    <!-- 底部 -->
+    <div class="todo-footer">
+      <p>点击任务文本可以编辑，点击复选框标记完成</p>
+    </div>
+  </div>
+  
+  <script>
+    const tasks = JSON.parse(localStorage.getItem('task') || '[]')
+
+    let ulEle = document.getElementById('task-list')
+    let addBtnEle = document.getElementById('addBtn')
+    let taskInputEle = document.getElementById('task-input')
+    let reg = /fuck|cnm|sb|t?md|wc|dnmd/gi
+    document.addEventListener('DOMContentLoaded', function () {
+      rendertasksList()
+    })
+
+    //重新渲染任务列表
+    function rendertasksList() {
+      let htmlStr = ''
+      tasks.forEach(function (task) {
+        htmlStr += `<li class="task-list-content">
+                <input class="checkbox" ${task.checked && 'checked'} task-id='${task.id}' type="checkbox"> 
+                
+                <input class="task-content-input ${task.checked && 'decoration'}" value='${task.task}' task-id='${task.id}' disabled type="text" > 
+                <div class="iconfont icon-shuru hide" task-id='${task.id}'></div>
+                <div class="iconfont icon-shanchu hide" task-id='${task.id}'></div>
+              </li>`
+      })
+
+      if (tasks.length === 0) {
+        htmlStr = `
+            <li class="empty-state" id="empty-state">
+            <i class="fas fa-clipboard-list"></i>
+            <h3>暂无任务</h3>
+            <p>添加您的第一个待办事项</p>
+          </li>
+          `
+      }
+
+      ulEle.innerHTML = htmlStr
+      tasknum()
+    }
+
+    //给task数组添加内容
+    function content() {
+      if (!taskInputEle.value) {
+        alert('内容不能为空!')
+        return
+      }
+      let str = taskInputEle.value.trim()
+      tasks.push({ id: parseInt(Date.now()), checked: false, task: str.replace(reg, '***') })
+      taskInputEle.value = ''
+      //本地存储
+      local()
+    }
+
+    //给添加文本框设置键盘事件
+    taskInputEle.addEventListener('keyup', function (event) {
+      if (event.keyCode === 13) {
+        content()
+        rendertasksList()
+      }
+    })
+
+    //给添加按钮设置单击事件
+    addBtnEle.addEventListener('click', function () {
+      content()
+      rendertasksList()
+    })
+
+    //给ul设置单击事件
+    ulEle.addEventListener('click', function (event) {
+      //删除任务功能
+      if (event.target.className === 'iconfont icon-shanchu hide') {
+        if (!confirm('真的要删除吗')) {
+          return
+        } else {
+          //删除对应下标的任务
+          tasks.splice(index(), 1)
+          //本地存储
+          local()
+          rendertasksList()
+        }
+      }
+
+      //编辑任务内容
+      if (event.target.className === 'iconfont icon-shuru hide') {
+        let input = event.target.previousElementSibling
+        input.disabled = false
+        input.addEventListener('focus', function () {
+          this.className = 'task-content-input'
+        })
+        input.focus()
+
+
+        //编辑任务内容文本
+        function taskContent() {
+          if (!input.value) {
+            alert('内容不能为空')
+            input.value = tasks[index()].task
+            return
+          }
+          tasks[index()].task = input.value.replace(reg, '***')
+          //本地存储
+          local()
+        }
+
+        //给获取焦点后的文本框绑定键盘事件
+        input.addEventListener('keyup', function (event) {
+          if (event.keyCode === 13) {
+            taskContent()
+            rendertasksList()
+          }
+        })
+
+        //给获取焦点后的文本框绑定失去焦点事件
+        input.addEventListener('blur', function () {
+          input.disabled = true
+          taskContent()
+          rendertasksList()
+        })
+      }
+
+
+      //复选框功能
+      if (event.target.className === 'checkbox') {
+        tasks[index()].checked = event.target.checked
+        //本地存储
+        local()
+        rendertasksList()
+      }
+      //重新渲染页面
+
+    })
+
+    //获取总任务,待完成，已完成的元素节点
+    let totalTasksEle = document.getElementById('total-tasks')
+    let pendingTasksEle = document.getElementById('pending-tasks')
+    let completedTasksEle = document.getElementById('completed-tasks')
+
+    //判断总任务,待完成，已完成的任务数量
+    function tasknum() {
+      let num = { totalTasks: tasks.length, pendingTasks: 0, completedTasks: 0 }
+      tasks.forEach(function (task) {
+        task.checked === true ? num.completedTasks++ : num.pendingTasks++
+      })
+      //总任务
+      totalTasksEle.innerText = num.totalTasks
+      //待完成
+      pendingTasksEle.innerText = num.pendingTasks
+      //已完成
+      completedTasksEle.innerText = num.completedTasks
+    }
+
+    //获取task数组内要修改或删除内容的下标
+    function index() {
+      let id = parseInt(event.target.getAttribute('task-id'))
+      let index = tasks.findIndex((item) => item.id === id)
+      return index
+    }
+    //持久化
+    function local() {
+      localStorage.setItem('task', JSON.stringify(tasks))
+    }
+  </script>
+
+</body>
+
+</html>

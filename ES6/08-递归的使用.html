@@ -1,0 +1,23 @@
+<script>
+    //斐波那契数列递归版
+    function fiboancii(index){
+        if(index < 2){
+            return index
+        }
+        return fiboancii(index -1) + fiboancii(index -2)
+    }
+    //  console.time('1')
+    //  console.log(fiboancii(40)) 
+    // console.timeEnd('1')
+    //优化版
+    function fiboancii2(index){
+        let arr = [0,1]
+        for(let i = 2 ; i <= index ; i++){
+            arr.push(arr[i-1]+arr[i-2])
+        }
+        return arr[index]
+    }
+     console.time('2')
+     console.log(fiboancii2(400)) 
+    console.timeEnd('2')
+</script>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="//at.alicdn.com/t/c/font_5106341_52tqz4ttnl5.css">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            list-style: none;
+        }
+
+        .box {
+            width: 260px;
+            height: 352px;
+            padding: 2px 4px 7px;
+            cursor: pointer;
+            position: relative;
+            background-color: #fff;
+            border-radius:5px;
+        }
+
+        .box:hover {
+            border: 1px solid #ff4151;
+            box-shadow: 2px 3px 10px #a5a5a5;
+            border-radius: 5px;
+        }
+
+        .img {
+            width: 252px;
+            height: 252px;
+        }
+
+        .img1 {
+            width: 252px;
+            height: 252px;
+        }
+
+        .img2 {
+            width: 55.85px;
+            height: 18px;
+        }
+
+        .introduce {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            padding-top: 8px;
+        }
+
+        .discounts {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            height: 18px;
+        }
+
+        .gyhw {
+            margin-right: 6px;
+        }
+
+        .price {
+            width: 252px;
+            height: 24px;
+            color: red;
+            font-weight: 500;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .zs {
+            font-size: 22px;
+
+        }
+
+        .xs {
+            font-size: 14px;
+        }
+
+        .xl {
+            font-size: 12px;
+            color: #8c8c8c;
+            margin-left: 4px;
+        }
+
+        .gyhw {
+            width: 55.85px;
+            height: 18px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .sglj {
+            width: 89.11px;
+            height: 18px;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            border-color: rgb(255, 183, 189);
+            color: rgb(255, 15, 35);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .jr {
+            width: 22px;
+            height: 22px;
+            border: 1px solid transparent;
+            border-radius: 50%;
+            background-image: url(https://img13.360buyimg.com/imagetools/jfs/t1/266497/29/13108/630/678a184aFb9512db9/b1a22c498eb9245e.png);
+            background-size: 100% 100%;
+            background-repeat: no-repeat;
+        }
+
+        .jr:hover {
+            background-image: url(https://img12.360buyimg.com/imagetools/jfs/t1/254761/37/15883/836/6790bac6Fd55fb496/663dff44fb9ed4d9.png);
+        }
+
+        .x {
+            width: 16px;
+            height: 16px;
+            background: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAGTSURBVHgBrVPNSsNAEN5NakKbg4i1iYIFU5BSvJQe7FP03rtv4d2n8N57n6Ke2oM/FNoE2oOJwdJLGs0PcUZ367JEUegHw8LsfN9+O7NLiYQ8zy9g6UJcQpgs7UC4EANK6YtYTwWiAUsfokd+x5AJhVsBRr6BOCN/Azq6RhGFJfr/ICNsxiEKnF4TbQdBsL9YLI4gT0VGGIb6fD4/ieO4xFI97JfClTiiKNKm0+m567oWz202G20ymTR935eFuyVmZ4t6vR6kaVqazWafecuyVuPxuJllmdrpdB51XU9EAQqKQ1IAx3GOwbKtqmqmadp7u91+MgzjTa5TyA8wTXMFXc7W6/VBtVp9LSJzAV9O8jvjya1W62G5XJ6iowK+gz24I8IUsNtI5nfGk0EowZ7AdYlt2x44y1m5iw5GoqTneYdQQDgZc0B6bjQaLuyZMKU9oXzAX+IVd4FzxlFJ3cYaiuRyuZwwB0NYb3kTB+TreRKwm8pkBJIqlUrMyA7j7OgzSVZr5Ptv8EeGk8Jmj4B4L9Z/AKY3wz5yNp2fAAAAAElFTkSuQmCC) no-repeat;
+            position: absolute;
+            right: 10px;
+            top: 10px;
+        }
+
+        .x:hover {
+            background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAZiS0dEAP8A/wD/oL2nkwAAAZpJREFUOMulk7tOAkEUhqfTXmVBK9hdoxC0EFFqEztLWg1SeWksfQZ9ha3UBDAa38DEwr3ANhZk2WgtSKEgnSHHcyazZGdBGyb5k83s/505lxnGxLITOrMW9Vlb0XatmGqgPNRAiL4N/o886B2t19gGM+Mqs+O6YinaJRrbKPhDbfLY8WXFVFKstbSNJys6wXErptXQMPwHDoQerUoMscxJqDOWol4EsLmQAnM+OQ7K+0NiiGWi5vfA9LKzB83ivgwj6Ga2wC+fQj2Z5T5iiGWiYSNjs3gAPasO/uExGnFvLgmNlRx0rqvQualBXV0PApAMJjosnUhw325Aq3QEbjoPnasKdG8fwF0rhGGSx8SYIvWqHO49O/D1+ATd6j242QLPMOIdTA6AabvpTfhE+Kf/DW9n55PgUQAv2jBeM6VdueNwz3TAL4meyAE8uYlYn5vJ84bxmrPbPCDB1BOaAs4/HMCQxkhzJhN1W6oZT/bLJ/CBGTVWc/IYoxfJwTlHRsVFJ1NpIoPwRYpcZQIjcLjEsas89WOa9jn/Ai8058i39DJCAAAAAElFTkSuQmCC);
+        }
+
+        .gb {
+            display: none;
+        }
+
+        .big-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            background-color:rgb(0, 0, 0,.4);
+        }
+    </style>
+</head>
+
+<body>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <p>asdaaaaaa</p>
+    <div class='big-box' id='bigBox'>
+         <div class="box" id="box">
+            <ul>
+                <li class="img">
+                    <div class="x" id="x"></div>
+                    <img class="img1"
+                        src="https://img10.360buyimg.com/pcpubliccms/s1440x1440_jfs/t1/270856/20/10713/165195/67e36ee2F6d9cc4cb/61b95e0f74292c5e.jpg.avif"
+                        alt="">
+                </li>
+                <li class="introduce">速度玩家英特尔酷睿i7升十八核4060电竞独显组装台式机电脑主机游戏办公Ai设计师整机全套 主机+27英寸2K级高清屏全套
+                    特：i9级36核芯4K光追特效丨1T丨4050独显</li>
+                <li class="discounts">
+                    <img class="gyhw"
+                        src="https://img11.360buyimg.com/img/jfs/t1/267742/30/21088/16486/67b47b9eF7541954a/2e05afc4bcaa4ca0.png">
+                    <span class="sglj">首购礼金216元</span>
+                </li>
+                <li class="price">
+                    <div>
+                        <span class="zs">4184.</span><span class="xs">00</span><span class="xl">销量7万+</span>
+                    </div>
+                    <div class="jr">
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+
+    <script>
+        let xEle = document.getElementById('x')
+        let boxEle =document.getElementById('box')
+        let bigBoxEle=document.getElementById('bigBox')
+            xEle.onclick = function () {
+                boxEle.classList.add("gb")
+                bigBoxEle.style.display = 'none'
+            }
+
+    </script>
+</body>
+
+</html>

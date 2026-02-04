@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>购物清单 - 电商平台</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    }
+
+    body {
+      background-color: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* 标题栏 */
+    .header {
+      background: linear-gradient(135deg, #1e88e5 0%, #0d47a1 100%);
+      color: white;
+      padding: 20px 24px;
+      border-radius: 10px 10px 0 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 2px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 600;
+    }
+
+    /* 购物清单区域 */
+    .cart-container {
+      background: white;
+      border-radius: 0 0 10px 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+    }
+
+    /* 表头 */
+    .cart-header {
+      display: flex;
+      align-items: center;
+      padding: 18px 24px;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #eaeaea;
+      font-weight: 600;
+      color: #555;
+    }
+
+    .select-all {
+      display: flex;
+      align-items: center;
+      margin-right: 40px;
+      white-space: nowrap;
+    }
+
+    .select-all input {
+      margin-right: 10px;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .header-item {
+      flex: 1;
+      text-align: center;
+    }
+
+    .header-item.product {
+      flex: 3;
+      text-align: left;
+    }
+
+    .header-item.operation {
+      flex: 1.2;
+    }
+
+    /* 商品项目 */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      padding: 24px;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background-color 0.2s;
+    }
+
+    .cart-item:hover {
+      background-color: #f9fbfd;
+    }
+
+    .item-select {
+      margin-right: 20px;
+    }
+
+    .item-select input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .item-product {
+      flex: 3;
+      display: flex;
+      align-items: center;
+    }
+
+    .product-image {
+      width: 100px;
+      height: 100px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+      margin-right: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #eee;
+      overflow: hidden;
+    }
+
+    .product-image img {
+      max-width: 80%;
+      max-height: 80%;
+    }
+
+    .product-info {
+      flex: 1;
+    }
+
+    .product-name {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #222;
+    }
+
+    .product-details {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .product-details div {
+      margin-bottom: 4px;
+    }
+
+    .product-brand {
+      color: #1e88e5;
+      font-weight: 500;
+    }
+
+    .item-quantity {
+      flex: 1;
+      text-align: center;
+    }
+
+    .quantity-control {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .quantity-btn {
+      width: 32px;
+      height: 32px;
+      background-color: #f8f9fa;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #555;
+      transition: background-color 0.2s;
+    }
+
+    .quantity-btn:hover {
+      background-color: #e9ecef;
+    }
+
+    .quantity-input {
+      width: 50px;
+      height: 32px;
+      border: none;
+      text-align: center;
+      font-size: 16px;
+      color: #333;
+      background-color: white;
+    }
+
+    .item-price,
+    .item-total {
+      flex: 1;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .item-price {
+      color: #e53935;
+    }
+
+    .item-total {
+      color: #d32f2f;
+      font-weight: 600;
+    }
+
+    .item-operation {
+      flex: 1.2;
+      text-align: center;
+    }
+
+    .delete-btn {
+      background-color: transparent;
+      border: 1px solid #ffcdd2;
+      color: #e53935;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .delete-btn:hover {
+      background-color: #ffebee;
+      border-color: #e53935;
+    }
+
+    /* 底部栏 */
+    .cart-footer {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8fafc;
+      border-top: 1px solid #eaeaea;
+    }
+
+    .footer-left {
+      display: flex;
+      gap: 20px;
+    }
+
+    .delete-selected {
+      background-color: transparent;
+      border: 1px solid #ccc;
+      color: #666;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .delete-selected:hover {
+      background-color: #f0f0f0;
+      color: #333;
+    }
+
+    .continue-shopping {
+      background-color: #f5f5f5;
+      border: 1px solid #ddd;
+      color: #333;
+      padding: 10px 20px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .continue-shopping:hover {
+      background-color: #e8e8e8;
+    }
+
+    .footer-right {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .total-info {
+      text-align: right;
+    }
+
+    .total-count {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .total-price {
+      font-size: 24px;
+      font-weight: 700;
+      color: #d32f2f;
+    }
+
+    .currency {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .checkout-btn {
+      background: linear-gradient(to right, #ff9800, #f57c00);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 6px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+      transition: all 0.3s;
+    }
+
+    .checkout-btn:hover {
+      background: linear-gradient(to right, #f57c00, #ef6c00);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 152, 0, 0.4);
+    }
+
+    /* 响应式设计 */
+    @media (max-width: 992px) {
+      .cart-header {
+        display: none;
+      }
+
+      .cart-item {
+        flex-wrap: wrap;
+        position: relative;
+        padding-bottom: 40px;
+      }
+
+      .item-select {
+        position: absolute;
+        top: 24px;
+        left: 24px;
+      }
+
+      .item-product {
+        flex: 1 0 100%;
+        margin-bottom: 20px;
+        padding-left: 40px;
+      }
+
+      .item-quantity,
+      .item-price,
+      .item-total {
+        flex: 1;
+        text-align: left;
+        margin-bottom: 10px;
+        padding-left: 20px;
+      }
+
+      .item-operation {
+        position: absolute;
+        bottom: 24px;
+        right: 24px;
+      }
+
+      .footer-left {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .cart-footer {
+        flex-direction: column;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .footer-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    .product-img {
+      width: 100px;
+      height: 100px;
+      background-color: #e0e0e0;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9e9e9e;
+      font-size: 24px;
+    }
+
+    .cart-null {
+      width: 100%;
+      line-height: 50px;
+      font-size: 40px;
+      color: #9e9e9e;
+      text-align: center;
+      margin: 50px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <!-- 标题栏 -->
+    <div class="header">
+      <h1>购物清单</h1>
+    </div>
+
+    <!-- 购物清单内容 -->
+    <div class="cart-container">
+      <!-- 表头 -->
+      <div class="cart-header">
+        <div class="select-all">
+          <input type="checkbox" id="select-all" />
+          <label for="select-all">全选</label>
+        </div>
+        <div class="header-item product">商品</div>
+        <div class="header-item">数量</div>
+        <div class="header-item">单价(元)</div>
+        <div class="header-item">金额(元)</div>
+        <div class="header-item operation">操作</div>
+      </div>
+
+      <!-- 商品列表 -->
+      <div class="cart-items"></div>
+
+      <!-- 底部栏 -->
+      <div class="cart-footer">
+        <div class="footer-left">
+          <button class="delete-selected">删除所选商品</button>
+          <a href="#" class="continue-shopping">继续购物</a>
+        </div>
+        <div class="footer-right">
+          <div class="total-info">
+            <div class="total-count">2件商品总计(不含运费)</div>
+            <div class="total-price">
+              <span class="currency">￥3200</span>
+            </div>
+          </div>
+          <button class="checkout-btn">去结算</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 获取节点
+    const cartItemsEle = document.querySelector('.cart-items')
+    const totalCountEle = document.querySelector('.total-info .total-count')
+    const totalPriceEle = document.querySelector(
+      '.total-info .total-price .currency',
+    )
+    const deleteSelected = document.querySelector('.delete-selected')
+    console.log(deleteSelected)
+    const checkBoxAllEle = document.getElementById('select-all')
+    // 模拟购物车数据。用数据渲染页面
+    let goodsList = [
+      {
+        id: 1,
+        checked: false,
+        img: './images/good1.jpg',
+        goodName: '羽绒服',
+        number: 3,
+        price: 800,
+      },
+      {
+        id: 2,
+        checked: true,
+        img: './images/good2.jpg',
+        goodName: '毛衣',
+        number: 3,
+        price: 800,
+      },
+    ]
+
+    // 页面加载后执行
+    document.addEventListener('DOMContentLoaded', function () {
+      // 1. 将数据渲染到页面中（数据驱动视图UI）
+      renderGoodsList()
+
+      // 2. 初始化事件的绑定
+      // bindEvent()
+
+      // 3. 首先渲染计算总数量和总价格
+      // computedTotalNumPrice()
+    })
+
+    // 渲染商品列表
+    function renderGoodsList() {
+      let htmlStr = ''
+      goodsList.forEach(function (good) {
+        htmlStr += `
+            <div class="cart-item">
+            <div class="item-select">
+              <input type="checkbox" class="item-checkbox"  ${good.checked && 'checked'} good-id="${good.id}"/>
+            </div>
+            <div class="item-product">
+              <div class="product-image">
+                <img src="${good.img}" alt="" />
+              </div>
+              <div class="product-info">
+                <div class="product-name">${good.goodName}</div>
+              </div>
+            </div>
+            <div class="item-quantity">
+              <div class="quantity-control">
+                <button class="quantity-btn minus" good-id="${good.id}">-</button>
+                <input type="text" class="quantity-input" value="${good.number}" readonly />
+                <button class="quantity-btn plus" good-id="${good.id}">+</button>
+              </div>
+            </div>
+            <div class="item-price">￥${good.price}</div>
+            <div class="item-total">￥${good.number * good.price}</div>
+            <div class="item-operation">
+              <button class="delete-btn" good-id="${good.id}">删除</button>
+            </div>
+          </div>
+          `
+      })
+
+      //如果商品列表没有商品显示空空如也
+      if (goodsList.length === 0) {
+        htmlStr = `<div class="cart-null">
+            空空如也也...
+      </div>`
+      }
+
+      // 显示到页面中
+      cartItemsEle.innerHTML = htmlStr
+
+      // 全选是否勾选。假设全选是选中的
+      isCheckedAll()
+
+
+      // 初始化绑定事件
+      bindEvent()
+      // 重新计算总价格和总数量
+      computedTotalNumPrice()
+    }
+
+    // 统计选中商品的总数量和总价格
+    function computedTotalNumPrice() {
+      let totalNumber = 0
+      let totalPrice = 0
+      goodsList.forEach(function (good) {
+        if (good.checked) {
+          totalNumber += 1
+          totalPrice += good.price * good.number
+        }
+      })
+      const total = { totalNumber, totalPrice } // kv一样对象可以简写
+      totalCountEle.innerText = `${total.totalNumber}件商品总计(不含运费)`
+      totalPriceEle.innerText = `￥${total.totalPrice}`
+    }
+
+    // 给元素绑定事件
+    function bindEvent() {
+      const deleteBtnsEle = document.querySelectorAll('.delete-btn')
+      const minusBtnsEle = document.querySelectorAll('.minus')
+      const plusBtnsEle = document.querySelectorAll('.plus')
+      const checkBoxEle = document.querySelectorAll('.item-checkbox')
+      // 1. 删除事件
+      // 循环绑定单击事件
+      deleteBtnsEle.forEach(function (deleteBtnEle) {
+        deleteBtnEle.addEventListener('click', function () {
+          if (!confirm('真的要删除吗')) {
+            return
+          }
+          // 获取当前要删除的商品的id
+          let id = parseInt(this.getAttribute('good-id'))
+          // 通过id找对应的下标index
+          let index
+          goodsList.forEach(function (good, i) {
+            if (good.id === id) {
+              index = i
+            }
+          })
+          console.log(index)
+          // 在数组中删除相同的id商品
+          goodsList.splice(index, 1)
+          // 再次渲染页面、重新计算总数量和总价格、重新绑定事件
+          renderGoodsList()
+        })
+      })
+
+      // 2. 给加减数量按钮循环绑定单击事件
+      plusBtnsEle.forEach(function (plusBtnEle) {
+        plusBtnEle.addEventListener('click', function () {
+          let goodId = parseInt(this.getAttribute('good-id'))
+          goodsList.forEach(function (good, i) {
+            if (good.id === goodId) {
+              good.number += 1 // 数量加1
+            }
+          })
+          // 重新渲染页面
+          renderGoodsList()
+        })
+      })
+
+      minusBtnsEle.forEach(function (minusBtnEle) {
+        minusBtnEle.addEventListener('click', function () {
+          let goodId = parseInt(this.getAttribute('good-id'))
+          goodsList.forEach(function (good, i) {
+            if (good.id === goodId) {
+              if (good.number <= 1) {
+                return
+              }
+              good.number -= 1 // 数量减1
+            }
+          })
+          // 重新渲染页面
+          renderGoodsList()
+        })
+      })
+
+      //3.给复选框循环设置单击事件
+      checkBoxEle.forEach(function (checkbox) {
+        checkbox.addEventListener('click', function () {
+
+          // 获取当前复选框的商品的id
+          let id = parseInt(this.getAttribute('good-id'))
+          // 通过id找对应的下标index
+          let index
+          goodsList.forEach(function (good, i) {
+            if (good.id === id) {
+              index = i
+            }
+          })
+          goodsList[index].checked = this.checked
+
+          // 重新渲染页面
+          renderGoodsList()
+        })
+      })
+
+    }
+    // 全选是否勾选。假设全选是选中的
+    function isCheckedAll() {
+      let isCheckedAll = true
+      for (let i = 0; i < goodsList.length; i++) {
+        // 没有勾选
+        if (!goodsList[i].checked) {
+          isCheckedAll = false
+          break
+        }
+      }
+      if(goodsList.length === 0){
+          isCheckedAll = false
+      }
+      checkBoxAllEle.checked = isCheckedAll
+    }
+
+    // 给全选设置单击事件
+    checkBoxAllEle.addEventListener('click', function () {
+      goodsList.forEach(function (good) {
+        good.checked = checkBoxAllEle.checked
+      })
+      renderGoodsList()
+    })
+    // 设置deleteSelected的单击事件实现删除所选的商品
+    deleteSelected.addEventListener('click', function () {
+      let newGoodsList = []
+      goodsList.forEach(function (good, i) {
+        if (!good.checked) {
+          newGoodsList.push(good)
+        }
+      })
+      goodsList = newGoodsList
+      renderGoodsList()
+    })  
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+<script>
+   var x = 1
+var obj = {
+  x: 3,
+  getX: () => {
+    var x = 5
+    console.log(this.x)
+  },
+}
+
+obj.getX()
+</script>

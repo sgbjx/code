@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            margin: 50px auto;
+            width: 300px;
+
+        }
+
+        .items {
+            display: flex;
+            width: 300px;
+            height: 150px;
+            background-color: #65e5ee;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            color: #f1f2f3;
+        }
+
+        #name {
+            font-size: 50px;
+            width: 200px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+        }
+
+        .button>button {
+            margin: 10px 10px;
+        }
+
+        #stop {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <div class="items">
+            <span id='name'>点名</span>
+            <div class="button">
+                <button id="open">开始</button>
+                <button id="stop">停止</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const name = ['张三', '李四', '王五', '赵六', '罗敏', '刘浩杰']
+        let index
+        let nameEle = document.getElementById('name')
+
+        let openEle = document.getElementById('open')
+        openEle.addEventListener('click', function () {
+            let timer = setInterval(function () {
+                index = parseInt(Math.random() * name.length)
+                nameEle.innerText = name[index]
+               openEle.style.backgroundColor = 'pink'
+               openEle.style.display = 'none'
+               stopEle.style.display = 'block'
+               stopEle.style.backgroundColor = '#828282'
+            }, 50)
+            let stopEle = document.getElementById('stop')
+            stopEle.addEventListener('click', function () {
+                clearTimeout(timer)
+              stopEle.style.display = 'none'
+               openEle.style.display = 'block'
+            })
+        })
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>

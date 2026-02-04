@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .flex-c-c {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .box {
+        width: 200px;
+        height: 100px;
+        border: 2px solid rgb(217, 255, 192);
+        font-size: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box" class="box flex-c-c">张三</div>
+    <button id="start">开始</button>
+    <button id="stop">停止</button>
+    <script>
+      const stus = ['张三', '李四', '王五', '罗敏', '上官斌']
+
+      // 缓存节点
+      const startBtn = document.getElementById('start')
+      const stopBtn = document.getElementById('stop')
+      const boxEle = document.getElementById('box')
+      let timer // undefined
+      console.log(timer)
+      //  开始点击
+      startBtn.addEventListener('click', function () {
+        // 禁用按钮
+        this.disabled = true
+        // 每隔若干秒
+        timer = setInterval(function () {
+          // 随机取出一个用户
+          let randomIndex = parseInt(Math.random() * stus.length)
+          let randomUser = stus[randomIndex]
+          // 显示到盒子中
+          boxEle.innerText = randomUser
+        }, 20)
+        console.log(timer)
+      })
+
+      // 停止
+      stopBtn.addEventListener('click', function () {
+        clearInterval(timer)
+        // 恢复按钮可用
+        startBtn.disabled = false
+      })
+    </script>
+  </body>
+</html>

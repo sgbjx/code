@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="ipt" type="text">
+
+    <script>
+        let iptEle = document.getElementById('ipt')
+
+        iptEle.addEventListener('focus',function(){
+             console.log('获取焦点')
+        })
+
+        iptEle.addEventListener('blur',function(){
+             console.log('失去焦点',this.value)
+        })        
+    </script>
+</body>
+</html>

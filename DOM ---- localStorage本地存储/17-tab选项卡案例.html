@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+
+      .contianer {
+        width: 600px;
+        height: 300px;
+        border: 1px solid skyblue;
+        margin: 50px auto;
+      }
+
+      .menu .tab {
+        list-style-type: none;
+        float: left;
+        cursor: pointer;
+        width: 200px;
+        line-height: 50px;
+        text-align: center;
+        border: 1px solid #87ceeb;
+        box-sizing: border-box;
+      }
+
+      .content .main {
+        padding: 20px;
+        display: none;
+        text-indent: 20px;
+        word-wrap: break-word;
+      }
+
+      .content .selected {
+        display: block;
+      }
+
+      .active {
+        background-color: pink;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="contianer">
+      <div class="menu">
+        <ul>
+          <li class="tab active">HTML</li>
+          <li class="tab">Javascript</li>
+          <li class="tab">Vue</li>
+        </ul>
+      </div>
+      <div class="content">
+        <div class="main selected">HTML精品教程</div>
+        <div class="main">Javascript精品教程</div>
+        <div class="main">Vue项目实战</div>
+      </div>
+    </div>
+
+    <script>
+      let tabEle = document.getElementsByClassName('tab')
+      let mainEle = document.getElementsByClassName('main')
+
+      for( let i = 0 ; i < tabEle.length; i++){
+          tabEle[i].addEventListener('mouseover',function(){
+              for(let j = 0 ; j< mainEle.length ; j++){
+                mainEle[j].classList.remove('selected') 
+                tabEle[j].classList.remove('active')
+              }
+                mainEle[i].classList.add('selected') 
+                tabEle[i].classList.add('active')
+          })
+      }
+
+
+
+    </script>
+  </body>
+</html>

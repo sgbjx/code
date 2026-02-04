@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .box {
+            height: 20px;
+            border: 1px solid black;
+        }
+        input{
+            width: 100px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">盒子</div>
+    <input class="ipt" type="text" value="内容" disabled>
+    <script>
+        let divEle = document.querySelector('.box')
+        let input = document.querySelector('.ipt')
+
+        divEle.addEventListener('dblclick',function(){
+           
+            console.log(1)
+        })
+          input.addEventListener('dblclick',function(){
+             input.disabled = false
+             console.log(2)
+        })
+    </script>
+</body>
+</html>

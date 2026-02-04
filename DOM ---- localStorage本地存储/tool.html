@@ -1,0 +1,42 @@
+// // 封装插件
+// ;(function (w) {
+//   function getEvenArr(arr) {
+//     const result = []
+//     for (let i = 0; i < arr.length; i++) {
+//       if (arr[i] % 2 === 0) {
+//         // result.push(arr[i]
+//         result[result.length] = arr[i]
+//       }
+//     }
+
+//     return result
+//   }
+
+//   // 封装一个函数，求圆的面积。
+//   function circleArea(r) {
+//     return Math.PI * r * r
+//   }
+
+//   // 将功能暴露给window对象，可以以一个属性挂载在window对象身上
+//   //   es6中：k和v若同名，则可以简写一个
+//   w._ = { getEvenArr, circleArea }
+// })(window)
+
+
+  // 定时器（执行多次）
+  // 每间隔1s输出大家好
+  
+
+  // 延时器（执行1次）
+  //   setTimeout(function () {
+  //     console.log('我命由我不由天')
+  //   }, 3000)
+
+  //   过5s后清除上面的定时器
+
+  <script>
+    let timer = setInterval(function () {
+    console.log('大家好')
+  }, 1000)
+
+  </script>

@@ -1,0 +1,18 @@
+<script>
+      function getAge(a, b) {
+    console.log(`my age is ${this.age}`, a, b)
+  }
+
+  // call立即调用函数并改变函数中的this
+  let limin = { name: '李敏', age: 18 }
+  getAge.call(limin, 1, 2)
+
+  // apply立即调用函数并改变函数中的this
+  let zhiheng = { name: '智恒', age: 19 }
+  getAge.apply(zhiheng, [3, 4])
+
+  // bind也是改变函数中this的指向，但不是立即执行，而是返回一个新函数
+  let quanfeng = { name: '泉峰', age: 20 }
+  const fn = getAge.bind(quanfeng, 5, 6)
+  fn()
+</script>

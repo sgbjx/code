@@ -1,0 +1,17 @@
+<script>
+    function Zoo(name,kind , eat){
+        this.name = name 
+        this.kind = kind
+        this.eat = eat
+    }
+    Zoo.prototype.geetHobby = function(){
+             console.log(`我叫${name}是一只${this.kind},我喜欢吃${this.eat}`)
+        }
+    let cat = new Zoo('肥波','猫','🐟')
+     console.log(cat)
+     cat.geetHobby()
+
+    let dog = new Zoo('江鑫','狗','骨头')
+    dog.geetHobby()
+     console.log(Zoo.prototype)
+</script>
