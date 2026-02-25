@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box {
+            width: 200px;
+            height: 100px;
+            border: 2px solid skyblue;
+            overflow: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="text" id="keyword">
+    <div id="box">
+        盒子<br /><br /><br /><br /><br /><br />
+        盒子<br />
+        盒子<br />
+        盒子<br />
+        盒子<br />
+    </div>
+
+
+    <script>
+        //1.es6新特性：let和const、箭头函数、模块化、模板字符串、解构赋值、展开运算符、class类、Symbol
+
+        //2.闭包 定义：子函数访问父函数作用域的标识符就会产生闭包
+        //       作用：保存私有变量
+        //场景一 使用闭包 解决for中使用定时器打印循环变量i的问题：
+        for (var i = 1; i <= 3; i++) {
+            ; (function (i) {
+                setTimeout(function () {
+                    console.log(i)
+                }, 1000)
+            })(i)
+        }
+        //场景二使用闭包实现一些高级功能。如防抖、节流、深拷贝函数等
+        //防抖
+        let inputEle = document.getElementById('keyword')
+        inputEle.addEventListener('keyup', debounce(function (event) {
+            console.log(this, event)
+        }, 500))
+
+        function debounce(fn, wait) {
+            let timer
+            return function (...args) {
+                if (timer) { clearTimeout(timer) }
+                timer = setTimeout(() => {
+                    fn.apply(this, args)
+                }, wait)
+            }
+        }
+        //节流
+        let boxEle = document.getElementById('box')
+        boxEle.addEventListener('scroll', throttle(function (event) {
+            console.log(this, event)
+        }, 2000))
+
+        function throttle(fn, wait) {
+            let oldTime = 0
+            return function () {
+                let date = Date.now()
+                if (date - oldTime > wait) {
+                    fn.apply(this, arguments)
+                    oldTime = date
+                }
+            }
+        }
+        //深拷贝
+        function deepCopy(target, cacheMap = new Map()) {
+            if (typeof target !== "object") {
+                return target
+            }
+
+            if (cacheMap.has(target)) {
+                return cacheMap.get(target)
+            }
+
+            let date = Array.isArray(target) ? [] : {}
+
+            cacheMap.set(target, date)
+
+            if (Array.isArray(target)) {
+                target.forEach((item) => {
+                    date.push(deepCopy(item, cacheMap))
+                })
+            } else {
+                for (let k in target) {
+                    date[k] = deepCopy(target[k], cacheMap)
+                }
+            }
+
+            return date
+        }
+        let obj1 = { a: 1 }
+        obj1.b = obj1
+
+        let obj2 = deepCopy(obj1)
+        console.log(obj2)
+
+        //箭头函数和普通函数的区别 (3无) 无this 无arguments 无构造器
+
+        //原型对象：原型对象就是实例的父母一样，可以给原型对象添加属性和方法，来继承给孩子
+        //原型链：就是访问属性的规则，就近原则
+
+        //67知识点
+        //6个假值：null undefined 0 '' false NaN
+        //7个可变方法 push shift pop unshift sort splice reverse
+        
+        //常用的迭代方法 for、 for in、 for of、 forEach、 map、 filter、find、findIndex、 some、 every、reduce 
+    </script>
+</body>
+
+</html>
